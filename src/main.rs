@@ -1,8 +1,5 @@
-use std::{
-    collections::BTreeMap,
-    io::{self, Read},
-    process::ExitCode,
-};
+mod input;
+use std::{collections::BTreeMap, io, process::ExitCode};
 
 #[derive(Default)]
 struct Resource {
@@ -43,10 +40,10 @@ fn summarize(input: &str) -> Result<BTreeMap<&str, Resource>, String> {
 }
 
 fn run() -> Result<bool, String> {
-    let mut input = String::new();
-    io::stdin()
-        .read_to_string(&mut input)
-        .map_err(|e| e.to_string())?;
+    if std::env::args_os().len() != 1 {
+        return Err("unexpected arguments".into());
+    }
+    let input = input::text(io::stdin().lock(), 1024 * 1024).map_err(|e| e.to_string())?;
     let mut passing = true;
     for (name, row) in summarize(&input)? {
         let (Some(limit), Some(peak)) = (row.limit, row.peak) else {
