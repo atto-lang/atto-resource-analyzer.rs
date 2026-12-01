@@ -28,3 +28,7 @@ Run the Rust tests with `cargo test --locked`.
 This pass evaluates supplied samples. Runtime collection, static worst-case analysis and timing certification are future work.
 
 This project covers the scope proposed under `atto-wcet.rs`.
+
+## Input limits
+
+Standard input is limited to 1 MiB.
