@@ -1,0 +1,7 @@
+limit heap_bytes 256
+sample heap_bytes 192
+sample heap_bytes 256
+limit mailbox_depth 3
+sample mailbox_depth 1
+sample mailbox_depth 4
+sample mailbox_depth 2
