@@ -88,3 +88,48 @@ mod tests {
         assert!(summarize("limit mailbox 1\nlimit mailbox 2\nsample mailbox 1").is_err());
     }
 }
+
+#[cfg(test)]
+mod exhaustive_peak_regressions {
+    use super::*;
+
+    #[test]
+    fn sampled_peak_matches_independent_sorted_oracle() {
+        let values = [0_u64, 1, 2, 3, u64::MAX];
+        for length in 1..=5_u32 {
+            for code in 0..5_usize.pow(length) {
+                let mut n = code;
+                let mut samples = Vec::new();
+                let mut facts = String::new();
+                for _ in 0..length {
+                    let value = values[n % 5];
+                    n /= 5;
+                    samples.push(value);
+                    facts.push_str(&format!("sample heap {value}\n"));
+                }
+                let mut sorted = samples.clone();
+                sorted.sort_unstable();
+                for limit in values {
+                    let input = format!("{facts}limit heap {limit}\n");
+                    let rows = summarize(&input).unwrap();
+                    let peak = rows["heap"].peak.unwrap();
+                    assert_eq!(Some(&peak), sorted.last());
+                    assert_eq!(peak <= limit, samples.iter().all(|&x| x <= limit));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn incomplete_or_invalid_measurements_are_not_admitted() {
+        for input in [
+            "sample heap 0",
+            "limit heap 0",
+            "limit heap 0\nsample heap -1",
+            "limit heap 0\nsample heap 18446744073709551616",
+            "limit heap 0\nlimit heap 0\nsample heap 0",
+        ] {
+            assert!(summarize(input).is_err(), "{input}");
+        }
+    }
+}

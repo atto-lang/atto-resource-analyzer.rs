@@ -33,6 +33,26 @@ This project covers the scope proposed under `atto-wcet.rs`.
 
 Standard input is limited to 1 MiB.
 
+## AI implementation handoff (proposed)
+
+This roadmap does not certify runtime collection or static resource bounds. Preserve the current sample CLI and exit contract. Read [organization AGENTS.md](https://github.com/atto-lang/.github/blob/main/AGENTS.md), inspect current source, open and legacy PRs before changes; reconcile competing work.
+
+### Phased rollout
+
+- [ ] Extract peak aggregation and validation into a reusable library without changing the existing CLI.
+- [ ] Define a versioned manifest with typed resource/unit identifiers, explicit limits, source/target identities, measurement scope and completeness metadata.
+- [ ] Add streaming evidence ingestion with bounded memory, missing/duplicate evidence rejection and checked arithmetic for any derived counters.
+- [ ] Define actor-level and process-level metrics separately: live heap, retained backing, mailbox capacity, in-flight work and scheduler fuel; do not conflate sampled maxima with worst-case bounds.
+- [ ] Integrate deterministic runtime measurements and trace receipts; test missed peaks, resets, cancellation, actor retirement, allocation failures and counter exhaustion.
+- [ ] Add static upper-bound analysis using canonical compiler IR and independently checked obligations. Unsupported loops, recursion, effects or external calls must yield UNKNOWN rather than a fabricated bound.
+- [ ] Qualify actual source-compiled guests across applicable Java, Rust, LLVM, .NET, Cranelift, Wasm, JS, Forge and Wasmtime targets. Record unsupported or unexecuted cells explicitly.
+- [ ] Publish reproducible resource regressions, negative controls, scope and environment, and review release gates before claiming zero-GC or worst-case guarantees.
+
+### Verification and acceptance
+
+For supplied nonempty samples, peak is the maximum; order and duplicate samples do not change it, and appending a sample cannot decrease it. A resource passes iff its peak is at most the declared limit. These properties do not show that sampling captured the true runtime peak. Test zero and u64::MAX, missing evidence, duplicate limits and deliberately defective last-sample policies. Use a scoped independent model, Rust unit tests and real compiled guest execution as separate evidence classes.
+
+Run locked tests, formatting and strict lint checks. Pin source, toolchain, exact head/tree and artifact digest; record actual executed steps and commands. Zero-step CI is NOT_EXECUTED. Private alternate CI requires independently approved exact source/destination transfer and verified tree identity; never bypass review or branch protections. Coordinate [atto-spec](https://github.com/atto-lang/atto-spec), [formal verification](https://github.com/atto-lang/atto-formal-verification), [platform conformance](https://github.com/atto-lang/atto-platform-conformance) and [compiler parity](https://github.com/atto-lang/atto-compilers-parity-testing). At handoff record implemented/verified scope, exact evidence and next smallest independently testable task.
 
 <!-- atto-cli-bootstrap:begin -->
 
