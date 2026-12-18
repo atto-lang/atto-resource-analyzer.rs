@@ -53,3 +53,107 @@ This roadmap does not certify runtime collection or static resource bounds. Pres
 For supplied nonempty samples, peak is the maximum; order and duplicate samples do not change it, and appending a sample cannot decrease it. A resource passes iff its peak is at most the declared limit. These properties do not show that sampling captured the true runtime peak. Test zero and u64::MAX, missing evidence, duplicate limits and deliberately defective last-sample policies. Use a scoped independent model, Rust unit tests and real compiled guest execution as separate evidence classes.
 
 Run locked tests, formatting and strict lint checks. Pin source, toolchain, exact head/tree and artifact digest; record actual executed steps and commands. Zero-step CI is NOT_EXECUTED. Private alternate CI requires independently approved exact source/destination transfer and verified tree identity; never bypass review or branch protections. Coordinate [atto-spec](https://github.com/atto-lang/atto-spec), [formal verification](https://github.com/atto-lang/atto-formal-verification), [platform conformance](https://github.com/atto-lang/atto-platform-conformance) and [compiler parity](https://github.com/atto-lang/atto-compilers-parity-testing). At handoff record implemented/verified scope, exact evidence and next smallest independently testable task.
+
+<!-- atto-cli-bootstrap:begin -->
+
+## AttoLang CLI component
+
+AttoLang resource consumption analysis CLI.
+
+### Responsibilities
+
+Analyze resource lifetimes, bounds and allocation requirements.
+
+### Command-line interface
+
+Target launcher interface:
+
+```bash
+atto resource-analyze --help
+```
+
+Command availability depends on implementation,
+launcher registration and release qualification.
+
+### Architecture requirements
+
+- All user-facing executables must be written in Rust.
+- Use flags-2-env for command-line argument parsing.
+- Maintain a versioned .cli-flags.toml.
+- Use atto-cli-core.rs for shared CLI infrastructure.
+- Support independent installation and versioning.
+- Support delegation from the canonical atto launcher.
+- Preserve argument ordering, boundaries and exit codes.
+- Do not require Python for CLI execution.
+- Preserve explicit error handling.
+- Reject unsupported operations instead of silently succeeding.
+
+### Installation and distribution
+
+Qualified components should support:
+
+- Atto managed component catalogs.
+- Versioned HTTPS release archives.
+- Homebrew, where an approved package exists.
+- Local Rust source builds.
+
+Installation instructions must distinguish available
+release channels from planned distribution methods.
+
+### Testing and conformance
+
+Maintain appropriate:
+
+- Rust unit tests.
+- Integration tests.
+- CLI argument parsing tests.
+- Positive and negative acceptance tests.
+- Property-based tests.
+- Direct executable conformance tests.
+- Launcher-mediated conformance tests.
+- Cross-backend equivalence tests.
+- Formal models and verification where applicable.
+
+Tests must distinguish:
+
+- PASSED
+- FAILED
+- UNSUPPORTED
+- NOT_EXECUTED
+- INCONCLUSIVE
+
+A source-only check, skipped test or zero-step CI
+workflow does not establish executable conformance.
+
+### Repository metadata
+
+| Property | Desired value |
+| --- | --- |
+| Repository | atto-lang/atto-resource-analyzer.rs |
+| Language | Rust |
+| Category | static-analysis |
+| Homepage | https://atto-lang.github.io |
+| Topics | atto-lang, rust, cli, developer-tools, static-analysis |
+
+### Related repositories
+
+- [AttoLang](https://github.com/atto-lang)
+- [atto-cli](https://github.com/atto-lang/atto-cli)
+- [atto-cli-core.rs](https://github.com/atto-lang/atto-cli-core.rs)
+- [atto-spec](https://github.com/atto-lang/atto-spec)
+- [atto-cli-spec.md](https://github.com/atto-lang/atto-cli-spec.md)
+- [atto-cli-conformance](https://github.com/atto-lang/atto-cli-conformance)
+- [atto-platform-conformance](https://github.com/atto-lang/atto-platform-conformance)
+- [atto-tooling-conformance](https://github.com/atto-lang/atto-tooling-conformance)
+- [atto-formal-verification](https://github.com/atto-lang/atto-formal-verification)
+- [flags-2-env](https://github.com/flags-2-env/flags-2-env)
+
+### Implementation status
+
+Consult the repository implementation, exact-commit
+test evidence and qualified release catalog.
+
+This documentation does not independently establish
+feature availability or backend parity.
+
+<!-- atto-cli-bootstrap:end -->
